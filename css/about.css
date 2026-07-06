@@ -1,0 +1,199 @@
+/* ===========================================================
+  Prime Socials — About page styles
+   =========================================================== */
+
+.about-hero { padding: 160px 0 100px; }
+.about-hero-inner { max-width: 760px; }
+.about-hero h1 {
+  font-size: var(--fs-h1);
+  color: var(--c-white);
+  margin-bottom: 22px;
+  max-width: 18ch;
+}
+.about-hero p {
+  color: rgba(255,255,255,0.72);
+  font-size: 1.05rem;
+  max-width: 60ch;
+  margin-bottom: 16px;
+}
+.about-hero .btn { margin-top: 14px; }
+
+/* Why Prime Socials exists */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+}
+.why-copy h2 { font-size: var(--fs-h1); margin-bottom: 20px; }
+.why-visual { display: flex; justify-content: center; }
+.why-graphic { width: 100%; max-width: 320px; }
+
+@media (max-width: 880px) {
+  .why-grid { grid-template-columns: 1fr; gap: 44px; }
+  .why-visual { order: -1; }
+  .why-graphic { max-width: 240px; }
+}
+
+/* Animations for the why-graphic SVG */
+.why-svg { display: block; width: 100%; height: auto; }
+.why-ring {
+  transform-origin: 50% 50%;
+  animation: ring-dash 6s linear infinite;
+  stroke: #e4e1d7;
+}
+.why-center { transform-box: fill-box; transform-origin: center; animation: center-pulse 2800ms ease-in-out infinite; }
+.why-arrow { transform-box: fill-box; transform-origin: center; }
+.why-lines { transform-box: fill-box; transform-origin: center; animation: lines-pulse 4200ms ease-in-out infinite; }
+.why-node { transform-box: fill-box; transform-origin: center; animation: node-bob 3600ms ease-in-out infinite; }
+.why-node.n1 { animation-delay: 0ms; }
+.why-node.n2 { animation-delay: 220ms; }
+.why-node.n3 { animation-delay: 420ms; }
+.why-node.n4 { animation-delay: 640ms; }
+
+@keyframes ring-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -48; }
+}
+
+@keyframes center-pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(89,109,241,0.35)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 36px rgba(89,109,241,0.45)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(89,109,241,0.35)); }
+}
+
+@keyframes lines-pulse {
+  0% { stroke-opacity: 0.45; transform: translateY(0); }
+  50% { stroke-opacity: 0.95; transform: translateY(-3px); }
+  100% { stroke-opacity: 0.45; transform: translateY(0); }
+}
+
+@keyframes node-bob {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-6px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 0.9; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .why-ring, .why-center, .why-lines, .why-node { animation: none !important; }
+}
+
+/* Professional network */
+.network-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 36px;
+}
+.network-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  padding: 26px 24px;
+}
+.network-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.network-card p { font-size: 0.92rem; color: var(--c-muted); margin-bottom: 0; }
+
+.network-partner {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--c-muted);
+  font-size: 1rem;
+}
+.network-partner strong { color: var(--c-ink); }
+
+@media (max-width: 880px) {
+  .network-card-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .network-card-grid { grid-template-columns: 1fr; }
+}
+
+/* What makes us different */
+.different-section h2 {
+  font-size: var(--fs-h1);
+  max-width: 16ch;
+  margin: 0 auto 24px;
+}
+.different-sub {
+  max-width: 640px;
+  margin: 0 auto 22px;
+  font-size: 1.05rem;
+}
+.different-emphasis {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--c-white);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* How Prime Socials supports */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.support-card {
+  background: var(--c-bg-off);
+  border-radius: var(--radius-card);
+  padding: 28px 24px;
+  border-top: 3px solid;
+  border-image: var(--grad-primary) 1;
+}
+.support-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.support-card p { font-size: 0.92rem; color: var(--c-muted); margin-bottom: 0; }
+
+@media (max-width: 880px) {
+  .support-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .support-grid { grid-template-columns: 1fr; }
+}
+
+/* Team section */
+.team-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+.team-photo-placeholder {
+  aspect-ratio: 4/5;
+  background: var(--c-bg-tint);
+  border: 1.5px dashed var(--c-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--c-muted);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.team-copy h2 { font-size: var(--fs-h1); margin-bottom: 20px; }
+.team-copy p { margin-bottom: 16px; }
+.team-copy .btn { margin-top: 10px; }
+
+@media (max-width: 880px) {
+  .team-grid { grid-template-columns: 1fr; gap: 40px; }
+  .team-photo-placeholder { max-width: 280px; margin: 0 auto; }
+}
+
+/* Slight scale + shadow on Book CTA hover (about page) */
+.about-hero .btn.btn-primary,
+.team-copy .btn.btn-primary {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  transform-origin: center;
+  will-change: transform;
+}
+.about-hero .btn.btn-primary:hover,
+.team-copy .btn.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 22px rgba(89,109,241,0.12);
+}

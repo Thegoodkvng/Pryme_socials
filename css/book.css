@@ -1,0 +1,307 @@
+/* ===========================================================
+  Prime Socials — Book a Free Business Review page styles
+   =========================================================== */
+
+.booking-hero { padding: 160px 0 90px; }
+.booking-hero h1 {
+  font-size: var(--fs-h1);
+  color: var(--c-white);
+  max-width: 40ch;
+  margin: 0 auto 18px;
+}
+.booking-hero-sub {
+  max-width: 60ch;
+  margin: 0 auto;
+  color: rgba(255,255,255,0.72);
+  font-size: 1.05rem;
+}
+
+/* Reassurance items */
+.reassurance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.reassurance-item { text-align: center; }
+.reassurance-item .card-icon { margin: 0 auto 16px; }
+.reassurance-item h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.reassurance-item p { font-size: 0.92rem; color: var(--c-muted); margin-bottom: 0; }
+
+@media (max-width: 880px) {
+  .reassurance-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .reassurance-grid { grid-template-columns: 1fr; }
+}
+
+/* Checklist */
+.call-checklist {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--c-bg-off);
+  border-radius: var(--radius-card);
+  padding: 36px 40px;
+}
+.call-checklist h2 { font-size: 1.3rem; margin-bottom: 20px; text-align: center; }
+.call-checklist ul { display: flex; flex-direction: column; gap: 14px; }
+.call-checklist li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 0.98rem;
+  color: var(--c-body-text);
+}
+.call-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+}
+.call-checklist li::after {
+  content: '';
+  position: absolute;
+  left: 6px; top: 8px;
+  width: 5px; height: 9px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 600px) {
+  .call-checklist { padding: 28px 24px; }
+}
+
+/* Form + Calendar grid */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* When the calendar panel is hidden, centre the form for a cleaner layout */
+.booking-grid.single-center {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.booking-grid.single-center .booking-form-wrap {
+  width: 100%;
+  max-width: 1440px;
+}
+.booking-form-wrap h2,
+.booking-calendar-wrap h2 { font-size: 1.5rem; margin-bottom: 10px; }
+.form-intro { color: var(--c-muted); font-size: 0.96rem; margin-bottom: 26px; }
+
+.booking-form {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+.form-row { margin-bottom: 18px; }
+.form-row-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-row label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--c-ink);
+  margin-bottom: 7px;
+}
+.form-row label span { color: var(--c-primary); }
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  padding: 12px 14px;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-ink);
+  background: var(--c-white);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--c-primary);
+}
+.form-row textarea { resize: vertical; min-height: 90px; }
+
+.form-row select[multiple] {
+  min-height: 150px;
+}
+
+.checkbox-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 14px 12px;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+  color: var(--c-ink);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.checkbox-item input {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.checkbox-item:hover,
+.checkbox-item:focus-within {
+  border-color: var(--c-primary);
+}
+
+.checkbox-item span {
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+
+.service-count {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+@media (max-width: 720px) {
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-note {
+  font-size: 0.86rem;
+  color: var(--c-muted);
+  margin: 4px 0 18px;
+}
+.form-submit { width: 100%; }
+.form-status {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  min-height: 1.2em;
+}
+.form-status.is-success { color: #0d6b3e; }
+.form-status.is-error { color: #a0200f; }
+
+.calendly-inline-widget {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+/* Centre the Calendly panel and constrain its width */
+.booking-calendar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.booking-calendar-wrap .calendly-inline-widget {
+  width: 100%;
+  max-width: 1520px;
+  box-sizing: border-box;
+}
+
+/* Full-screen modal centering for the Calendly panel */
+.booking-calendar-wrap.modal-center {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.55);
+  z-index: 9999;
+  padding: 24px;
+}
+.booking-calendar-wrap.modal-center .calendly-inline-widget {
+  max-width: 1840px;
+  width: 100%;
+  height: 720px;
+}
+.booking-calendar-wrap.modal-center {
+  /* frosted backdrop */
+  background: rgba(6, 10, 18, 0.45);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+.booking-calendar-wrap.modal-center::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.22) 100%);
+  mix-blend-mode: overlay;
+}
+.booking-calendar-wrap.modal-center .calendly-inline-widget {
+  background: rgba(255,255,255,0.86);
+  box-shadow: 0 20px 60px rgba(6,10,20,0.6), 0 6px 18px rgba(0,0,0,0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.booking-calendar-wrap .booking-confirmation {
+  margin-bottom: 18px;
+}
+.booking-calendar-wrap .modal-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 10001;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(6,10,20,0.25);
+  cursor: pointer;
+}
+.booking-calendar-wrap .modal-close:focus { outline: 3px solid rgba(89,109,241,0.22); }
+.calendly-placeholder-note {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--c-muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .booking-grid { grid-template-columns: 1fr; gap: 48px; }
+  .form-row-split { grid-template-columns: 1fr; }
+}
+
+/* WhatsApp alternative */
+.whatsapp-alt h2 { font-size: var(--fs-h2); margin-bottom: 14px; }

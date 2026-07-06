@@ -1,0 +1,120 @@
+/* ===========================================================
+  Prime Socials — Services page styles
+   =========================================================== */
+
+.services-hero {
+  padding: 160px 0 90px;
+}
+.services-hero h1 {
+  font-size: var(--fs-h1);
+  color: var(--c-white);
+  max-width: 18ch;
+  margin-bottom: 18px;
+}
+.services-hero-sub {
+  max-width: 58ch;
+  font-size: 1.08rem;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 30px;
+}
+
+/* Sticky jump nav */
+.services-jumpnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-border);
+}
+.jumpnav-inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 5%;
+  scrollbar-width: none;
+}
+.jumpnav-inner::-webkit-scrollbar { display: none; }
+.jumpnav-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--c-muted);
+  padding: 9px 18px;
+  border-radius: 24px;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+  border: 1.5px solid transparent;
+}
+.jumpnav-link:hover { color: var(--c-primary); background: var(--c-bg-tint); }
+.jumpnav-link.is-active {
+  background: var(--grad-primary);
+  color: var(--c-white);
+}
+
+/* Category sections */
+.category-section { scroll-margin-top: 76px; }
+
+.category-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-bottom: 44px;
+}
+.category-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.6rem;
+  color: var(--c-border);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.category-head h2 { font-size: var(--fs-h2); margin-bottom: 8px; }
+.category-outcome {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--c-primary);
+  font-size: 1.02rem;
+  margin-bottom: 0;
+}
+
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.service-card-grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+.service-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  padding: 26px 22px;
+}
+.service-card h3 { font-size: 1rem; margin-bottom: 8px; }
+.service-card p { font-size: 0.9rem; color: var(--c-muted); margin-bottom: 0; }
+
+.category-cta { margin-top: 36px; }
+
+@media (max-width: 1080px) {
+  .service-card-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card-grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .service-card-grid, .service-card-grid-5 { grid-template-columns: 1fr; }
+  .category-head { gap: 14px; }
+  .category-num { font-size: 2rem; }
+}
+
+/* Slight scale + shadow on Book CTA hover (services page) */
+.services-hero .btn.btn-primary,
+.category-cta .btn.btn-primary {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  transform-origin: center;
+  will-change: transform;
+}
+.services-hero .btn.btn-primary:hover,
+.category-cta .btn.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 22px rgba(89,109,241,0.12);
+}
